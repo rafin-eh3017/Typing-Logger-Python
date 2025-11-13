@@ -1,0 +1,25 @@
+# Task 4 Report – Typing Logger (Consent-only)
+
+**Objective**  
+Create a program that records keystrokes and saves them to a file. Because capturing global keystrokes is ethically sensitive, this implementation logs only keystrokes typed inside the program window (consent-only).
+
+**Approach**  
+- Built a Tkinter GUI with a ScrolledText widget to accept typed input.  
+- Bound the `<Key>` event to a handler that writes timestamped readable entries to `typing_log.txt` when logging is active.  
+- Implemented Start/Stop logging controls and a Clear Log option.
+
+**Testing**  
+- Started logging, typed: `Hello World`, pressed Enter, then stopped logging.  
+- Verified `typing_log.txt` contains corresponding timestamped entries for characters and special keys.
+
+**Results**  
+- Logging works and is limited to the program window.  
+- Log format is simple and audit-friendly (UTC timestamp, CHAR/KEY, keysym).
+
+**Limitations & Ethics**  
+- This does not and must not be used to monitor other users without explicit consent.  
+- Global key-capture code is not provided due to ethical and legal risks.
+
+**Next steps**  
+- Add an option to export logs as CSV.  
+- Add user consent dialog and encryption for log files.
